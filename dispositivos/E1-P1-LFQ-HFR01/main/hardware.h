@@ -1,11 +1,11 @@
 #pragma once
 /* Propuesta de cableado para ESP32-C3 SuperMini: confirmar en el banco.
  * Los GPIO se expresan con su numero real, no con los D0..D5 de la XIAO.
- * Prototipo: SDA en GPIO8 y SCL en GPIO9 (tambien BOOT).
- * Para grabar por USB, desconectar el bus I2C. Ver la ficha para replicas. */
+ * Reservar GPIO18/19 para USB y evitar GPIO2/8/9, usados en el arranque.
+ * SDA/SCL se asignan a GPIO0/1 para evitar el pin BOOT del prototipo. */
 #define HFR_PIN_HELADERA 3
-#define HFR_PIN_SDA 8
-#define HFR_PIN_SCL 9
+#define HFR_PIN_SDA 0
+#define HFR_PIN_SCL 1
 #define HFR_PIN_LED_UMBRAL 7
 #define HFR_PIN_LED_RED 10
 #define HFR_LED_ACTIVO 1

@@ -56,7 +56,7 @@ de los D0…D5 de la XIAO. Confirmar cableado y niveles antes de energizar.
 | DS18B20 heladera | GPIO3, bus independiente con pull-up externo de 4,7 kΩ a 3,3 V. |
 | LED umbral, externo con resistencia | GPIO7, activo alto. |
 | LED desconexión, externo con resistencia | GPIO10, activo alto. |
-| OLED SH1106 128×64 | SDA GPIO8, SCL GPIO9; dirección 0x3c. |
+| OLED SH1106 128×64 | SDA GPIO0, SCL GPIO1; dirección 0x3c. |
 | RTC DS3231 con pila | Mismo I2C, dirección 0x68; hora guardada en UTC. |
 | Detección de alimentación | Deshabilitada (`HFR_PIN_ALIMENTACION = -1`) hasta confirmar el circuito. |
 
@@ -64,24 +64,13 @@ Todos los GPIO trabajan a 3,3 V. El bus I2C utiliza pull-ups a 3,3 V.
 La sonda se usa con alimentación externa y tiene un pull-up de 4,7 kΩ.
 La resolución es de 9 bits (0,5 °C) y cada conversión ocupa unos 100 ms.
 
-### I2C y carga por USB del primer prototipo
+### I2C y carga por USB
 
-Este prototipo utiliza los pines marcados SDA y SCL de la SuperMini, **GPIO8 y
-GPIO9**. GPIO9 también está conectado al botón **BOOT**. En las pruebas de
-banco la OLED y el RTC funcionaron con este cableado. También se pudo conectar
-la placa por USB a una PC y abrir el monitor serie durante el uso.
-
-Para **grabar firmware por USB**, en este montaje fue necesario desconectar
-el bus I2C de la placa, en particular SCL de GPIO9. Una vez terminada la carga,
-cortar la alimentación, reconectar el bus y reiniciar. La próxima grabación
-del prototipo la realiza la cátedra con su firma.
-
-GPIO8 y GPIO9 intervienen en el arranque. Si un módulo mantiene GPIO9 en bajo
-al reiniciar, la placa puede entrar en modo descarga y dejar de medir.
-Pulsar BOOT en marcha también baja SCL. El funcionamiento observado en banco
-no cubre una falla del bus durante un reinicio o una actualización OTA.
-Al replicar unidades, evaluar y probar otro par de GPIO para I2C.
-Reservar GPIO18/19 para USB y tener en cuenta GPIO2 en el arranque.
+El bus I2C usa SDA en GPIO0 y SCL en GPIO1. Se eligieron para dejar libres
+GPIO8 y GPIO9, que intervienen en el arranque de la ESP32-C3; GPIO9 también
+está conectado al botón BOOT de la SuperMini. Reservar GPIO18/19 para USB.
+Con el cableado actualizado, OLED y RTC comparten el bus y la placa puede
+conectarse por USB para cargar firmware y usar el monitor serie.
 
 La alarma se recupera al entrar 0,5 °C en el rango desde el umbral que se
 cruzó. Para rangos menores a 1 °C, el margen es la mitad de su ancho. Si una
