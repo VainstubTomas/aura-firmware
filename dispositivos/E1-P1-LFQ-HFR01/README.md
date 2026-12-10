@@ -188,7 +188,6 @@ guardada en la placa sigue vigente.
    pueden generar un binario de diagnóstico que excluye la mesh.
 6. Entregar el código mediante un PR. Después del merge, la cátedra compila
    desde `main` con las credenciales de la instalación, firma y graba el prototipo.
-   La carga por USB requiere desconectar el bus I2C como se explica en Hardware.
    Para observar una placa ya cargada, usar `idf.py -p COM5 monitor` con el
    puerto real. Salir con `Ctrl+]`.
 
